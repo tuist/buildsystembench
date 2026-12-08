@@ -1,0 +1,37 @@
+:root { color-scheme: light; background: #f6f4ed; color: #1d2926; font: 16px/1.55 system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.frame { width: min(63rem, calc(100% - 3rem)); margin-inline: auto; }
+header, footer { border-block-end: 1px solid #c6cec2; }
+.masthead { display: flex; align-items: center; gap: .7rem; padding-block: 1.35rem; font-weight: 750; }
+.mark { color: #30664e; }
+.edition { margin-inline-start: auto; }
+.edition, .eyebrow, .badge, footer { font: 650 .72rem/1.4 ui-monospace, monospace; letter-spacing: .12em; }
+.intro { padding-block: 4rem 2.6rem; }
+.eyebrow { color: #315d49; }
+h1, h2 { margin: 0; font-weight: 740; letter-spacing: -.06em; line-height: .99; }
+h1 { font-size: clamp(2.4rem, 7.5vw, 5.8rem); }
+h2 { font-size: clamp(1.65rem, 4vw, 2.4rem); }
+.lede { font-size: 1.2rem; max-width: 38rem; margin-bottom: 0; }
+.results { background: #fffdf7; border: 1px solid #c6cec2; padding: clamp(1rem, 3vw, 2rem); }
+.section-head { display: flex; align-items: center; flex-wrap: wrap; gap: .85rem; }
+.badge { border: 1px solid #a8c4b2; color: #24543c; background: #e3efe2; padding: .32rem .5rem; text-transform: uppercase; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; border-bottom: 1px solid #d8ded4; padding: .75rem .45rem; }
+th:first-child { text-align: left; padding-left: 0; }
+thead { color: #315d49; }
+td { font-weight: 700; white-space: nowrap; }
+td span, small { font-weight: 400; color: #45534d; }
+small { display: block; }
+aside { margin-top: 1.2rem; padding: .7rem .85rem; border-inline-start: 3px solid #5f8d70; background: #eff3e9; }
+.method { max-width: 43rem; padding-block: 2.4rem; }
+a { color: #24543c; text-underline-offset: .2em; }
+footer { border-block: 1px solid #c6cec2 0; padding-block: 1.5rem; }
+@media (max-width: 34rem) {
+  .frame { width: calc(100% - 1.6rem); }
+  .edition { display: none; }
+  .intro { padding-block: 2.2rem 1.75rem; }
+  .lede { font-size: 1.02rem; }
+  th, td { padding: .65rem .24rem; font-size: .78rem; }
+  td span { display: block; }
+}
