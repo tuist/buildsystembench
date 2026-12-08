@@ -11,8 +11,10 @@ npm run dev
 
 ## Continuous deployment
 
-1. Put this project at the root of `tuist/buildsystembench` and push `main`.
-2. In Tuist’s Cloudflare dashboard, open Workers & Pages, create a Worker from the GitHub repository, and use `main` as the production branch. Set the Worker name to `buildsystembench`, the build command to `npm test`, and the deploy command to `npx wrangler deploy`. Cloudflare installs dependencies from the lockfile; no Cloudflare credential needs to be stored in GitHub. Set a supported Node version of at least 22 in the Workers Builds settings if needed.
-3. Verify the first Worker deployment, then add `buildsystembench.com` as a Worker Custom Domain under Settings → Domains & Routes. Leave domain attachment out of automatic builds so updates cannot claim an unreviewed hostname.
+GitHub Actions deploys the `buildsystembench` Worker after checks pass on `main`. Pull requests run checks without deploying. Do not also connect Cloudflare Workers Builds to the repo.
 
-Pushes to `main` then run checks and deploy through Workers Builds. Publishing a benchmark run means reviewing the source data and committing the new summary and sample bundle together. The Worker does not run the benchmarks itself.
+1. In GitHub → Settings → Environments → `production`, add the variable `CLOUDFLARE_ACCOUNT_ID` with Tuist’s Cloudflare account ID.
+2. Add `CLOUDFLARE_API_TOKEN` as a secret in the same environment. Use a dedicated Cloudflare API token with Workers Scripts Edit on the Tuist account. Do not give the token DNS access.
+3. Run **Checks** on `main` from the Actions tab to deploy the current commit, or push to `main`. Verify the Worker URL, then add `buildsystembench.com` under the Worker’s Settings → Domains & Routes once that hostname has an active Cloudflare zone in the same account.
+
+Publishing a benchmark run means reviewing the source data and committing the new summary and sample bundle together. The Worker does not run the benchmarks itself.
